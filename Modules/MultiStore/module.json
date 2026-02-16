@@ -1,0 +1,27 @@
+{
+    "name": "MultiStore",
+    "alias": "multistore",
+    "version": "1.0.0",
+    "description": "Multi-Store management module for managing multiple stores",
+    "author": "PMS Team",
+    "license": "MIT",
+    "Providers": [
+        "Modules\\MultiStore\\Providers\\MultiStoreServiceProvider"
+    ],
+    "permissions": [
+        "multistore.view",
+        "multistore.create",
+        "multistore.edit",
+        "multistore.delete"
+    ],
+    "translations": [
+        "modules.multistore.title",
+        "modules.multistore.description"
+    ],
+    "dependencies": [],
+    "requirements": {
+        "php": "^8.2",
+        "laravel": "^12.0"
+    }
+}
+

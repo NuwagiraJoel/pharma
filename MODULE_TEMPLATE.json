@@ -1,0 +1,51 @@
+{
+    "name": "SampleModule",
+    "alias": "samplemodule",
+    "version": "1.0.0",
+    "description": "A sample module template for the PMS system",
+    "author": "Your Name",
+    "license": "MIT",
+    "menus": [
+        {
+            "name": "Sample Module",
+            "translation_key": "modules.sample.name",
+            "icon": "📦",
+            "route": "admin.sample.index",
+            "permission": "sample.view",
+            "order": 100,
+            "children": [
+                {
+                    "name": "Sample List",
+                    "translation_key": "modules.sample.list",
+                    "icon": "📋",
+                    "route": "admin.sample.index",
+                    "permission": "sample.view",
+                    "order": 1
+                },
+                {
+                    "name": "Sample Create",
+                    "translation_key": "modules.sample.create",
+                    "icon": "➕",
+                    "route": "admin.sample.create",
+                    "permission": "sample.create",
+                    "order": 2
+                }
+            ]
+        }
+    ],
+    "dashboard_widgets": [
+        {
+            "title": "Sample Widget",
+            "view": "sample::widgets.stats",
+            "route": "admin.sample.stats",
+            "permission": "sample.view",
+            "order": 10
+        }
+    ],
+    "dependencies": [],
+    "requirements": {
+        "php": "^8.2",
+        "laravel": "^12.0"
+    }
+}
+

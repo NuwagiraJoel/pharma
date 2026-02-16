@@ -1,0 +1,35 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Define base path (project root)
+    RewriteBase /
+    
+    # ============================================
+    # CRITICAL: Document Root Fallback for cPanel
+    # ============================================
+    # This .htaccess allows the app to work when document root is set to project root
+    # instead of /public. However, setting document root to /public is RECOMMENDED.
+    # ============================================
+    
+    # Don't rewrite if already in public directory
+    RewriteCond %{REQUEST_URI} ^/public/
+    RewriteRule ^ - [L]
+    
+    # Don't rewrite if file/directory exists in root
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    
+    # Redirect everything else to public directory (internal rewrite, no URL change)
+    # This allows the app to work when document root is project root
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Security: Block access to sensitive files
+<FilesMatch "^(\.env|\.env\.example|composer\.json|composer\.lock|package\.json|package-lock\.json|\.git|\.gitignore|\.htaccess|\.htpasswd|\.DS_Store|Thumbs\.db)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

@@ -1,0 +1,19 @@
+{
+    "db": {
+        "host": "127.0.0.1",
+        "port": 3306,
+        "database": "pms_test",
+        "username": "root",
+        "password": ""
+    },
+    "admin": {
+        "name": "Admin",
+        "email": "admin@pms.com",
+        "password": "admin"
+    },
+    "app": {
+        "name": "PMS",
+        "url": "http://localhost"
+    }
+}
+

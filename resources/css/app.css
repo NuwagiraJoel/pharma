@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+|--------------------------------------------------------------------------
+| Custom Global Styles
+|--------------------------------------------------------------------------
+|
+| Add any essential global CSS here.
+|
+*/
+
+body {
+    background-color: #f7f9fc;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Custom scrollbar for better POS experience */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* Global button focus ring for accessibility */
+:focus {
+    outline: 2px solid theme('colors.primary-brand');
+    outline-offset: 2px;
+}
+
+/* Profit Loss Gradient Backgrounds */
+.profit-gradient-positive {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+.profit-gradient-negative {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+/* Cash Store Gradient Background */
+.cash-store-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
+}
+
+/* Text Color Overrides */
+.text-white-important {
+    color: #ffffff !important;
+}
+
+/* Conditional Display */
+.show-if-custom {
+    display: flex;
+}
+
+.hide-if-not-custom {
+    display: none;
+}
